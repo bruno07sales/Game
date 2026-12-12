@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400">
+<rect width="1600" height="400" fill="#E4E2F3"/>
+<rect x="8" y="-10" width="384" height="278" rx="12" fill="none" stroke="#D7D4EC" stroke-width="8"/><rect x="408" y="-10" width="384" height="278" rx="12" fill="none" stroke="#D7D4EC" stroke-width="8"/><rect x="808" y="-10" width="384" height="278" rx="12" fill="none" stroke="#D7D4EC" stroke-width="8"/><rect x="1208" y="-10" width="384" height="278" rx="12" fill="none" stroke="#D7D4EC" stroke-width="8"/>
+<rect y="272" width="1600" height="128" fill="#DAD7EE"/>
+<rect y="266" width="1600" height="10" fill="#CBC7E6"/>
+<!-- placas de aviso -->
+<path d="M420 60l62 106H358z" fill="#D7D4EC"/>
+<path d="M420 96v36" stroke="#EEEDF8" stroke-width="12" stroke-linecap="round"/>
+<circle cx="420" cy="150" r="7" fill="#EEEDF8"/>
+<rect x="1100" y="56" width="140" height="124" rx="14" fill="#D7D4EC"/>
+<path d="M1170 80v76M1132 118h76" stroke="#EEEDF8" stroke-width="20" stroke-linecap="round"/>
+<!-- armário -->
+<rect x="640" y="60" width="300" height="208" rx="12" fill="#D7D4EC"/>
+<path d="M790 60v208" stroke="#C9C5E4" stroke-width="8"/>
+<rect x="756" y="146" width="12" height="40" rx="5" fill="#C3BFE0"/>
+<rect x="812" y="146" width="12" height="40" rx="5" fill="#C3BFE0"/>
+<!-- tambores -->
+<rect x="70" y="212" width="104" height="188" rx="12" fill="#D2CEEA"/><path d="M70 256h104M70 312h104" stroke="#C3BFE0" stroke-width="7"/><rect x="64" y="202" width="116" height="18" rx="8" fill="#C9C5E4"/>
+<rect x="190" y="212" width="104" height="188" rx="12" fill="#D7D4EC"/><path d="M190 256h104M190 312h104" stroke="#C3BFE0" stroke-width="7"/><rect x="184" y="202" width="116" height="18" rx="8" fill="#C9C5E4"/>
+<rect x="1420" y="212" width="104" height="188" rx="12" fill="#D2CEEA"/><path d="M1420 256h104M1420 312h104" stroke="#C3BFE0" stroke-width="7"/><rect x="1414" y="202" width="116" height="18" rx="8" fill="#C9C5E4"/>
+<rect x="1302" y="212" width="104" height="188" rx="12" fill="#D7D4EC"/><path d="M1302 256h104M1302 312h104" stroke="#C3BFE0" stroke-width="7"/><rect x="1296" y="202" width="116" height="18" rx="8" fill="#C9C5E4"/>
+</svg>

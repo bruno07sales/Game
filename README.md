@@ -1,10 +1,10 @@
-# Reciclando — Versão Alpha (Marco 3)
+# Reciclando — Versão Final
 
 Jogo educativo de coleta seletiva desenvolvido em HTML, CSS e JavaScript, sem engine e sem bibliotecas externas.
 
 **Equipe:** Bruno Araújo Sales, Gabriel Martins da Silva e Pablo Miranda dos Santos.
 
-**Versão atual:** Alpha, com três fases jogáveis, preparada para a apresentação de 25/11/2026.
+**Versão final:** quatro fases jogáveis, preparada para a apresentação de 14/12/2026.
 
 ## Executar
 
@@ -27,15 +27,18 @@ O jogador deve classificar corretamente os resíduos que aparecem em uma esteira
 - É possível pausar, reiniciar ou sair da fase durante a partida.
 - O progresso fica apenas na memória. Ao atualizar ou fechar a página, as fases voltam a ficar bloqueadas, exceto Casa.
 
+O jogo possui três efeitos sonoros (acerto, erro e vitória de fase), com opção de ligar e desligar o som.
+
 Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter/Espaço nos botões). A tecla Esc permite pausar e retomar a partida.
 
-## Fases disponíveis na versão Alpha
+## Fases disponíveis na versão final
 
 | Fase | Itens por partida | Tipos de resíduos | Lixeiras | Travessia | Intervalo máximo |
 |---|---:|---:|---:|---:|---:|
 | 1. Casa | 15 | 8 | 4 | 12 s | 6 s |
 | 2. Escola | 20 | 11 | 5 | 10 s | 5 s |
 | 3. Cooperativa de Reciclagem | 25 | 14 | 6 | 8 s | 4 s |
+| 4. Centro de Resíduos Especiais | 30 | 21 | 12 | 7 s | 3,5 s |
 
 **Casa:** apresenta a separação entre papel, plástico, orgânicos e rejeitos, destacando a diferença entre materiais limpos e contaminados.
 
@@ -43,11 +46,13 @@ Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter
 
 **Cooperativa de Reciclagem:** introduz papel molhado, embalagens com líquido e pilhas, que exigem destinação específica.
 
-As três fases totalizam 60 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase.
+**Centro de Resíduos Especiais:** reúne os resíduos das fases anteriores e introduz eletrônicos, lâmpadas, medicamentos, produtos perigosos e materiais de saúde, que exigem pontos de coleta específicos.
+
+As quatro fases totalizam 90 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase.
 
 O primeiro item entra aproximadamente um segundo após o início. Os intervalos da tabela representam o tempo máximo previsto entre entradas, podendo ser reduzidos quando a esteira fica vazia.
 
-Após vencer a terceira fase, o jogador pode consultar os resultados e retornar à seleção de fases. A tela final da jornada completa será integrada posteriormente.
+Após vencer a quarta fase, o jogador pode acessar a tela final da jornada, que apresenta a pontuação total, os acertos, os erros e a contaminação média, além do resultado de cada fase.
 
 ## Estrutura do projeto
 
@@ -55,16 +60,19 @@ Após vencer a terceira fase, o jogador pode consultar os resultados e retornar 
 Reciclando/
 ├── index.html                 # Entrada principal do jogo
 ├── README.md                  # Documentação do projeto
-├── CREDITOS-DOS-ASSETS.md    # Créditos dos recursos
+├── CREDITOS-DOS-ASSETS.md     # Créditos dos recursos
 │
 ├── dados/                     # Configurações e conteúdo
 │   ├── config.js
 │   ├── itens.js
 │   ├── lixeiras.js
+│   ├── creditos.js
+│   ├── sons.js
 │   └── fases/
 │       ├── fase1-casa.js
 │       ├── fase2-escola.js
-│       └── fase3-cooperativa.js
+│       ├── fase3-cooperativa.js
+│       └── fase4-centro.js
 │
 ├── js/                        # Lógica e funcionamento
 │   ├── base.js
@@ -83,13 +91,17 @@ Reciclando/
 │   │   ├── controles.js
 │   │   ├── placar.js
 │   │   └── retorno.js
-│   └── telas/
-│       ├── inicial.js
-│       ├── como-jogar.js
-│       ├── fases.js
-│       ├── abertura.js
-│       ├── cards.js
-│       └── resultado.js
+│   ├── telas/
+│   │   ├── inicial.js
+│   │   ├── como-jogar.js
+│   │   ├── creditos.js
+│   │   ├── fases.js
+│   │   ├── abertura.js
+│   │   ├── cards.js
+│   │   ├── resultado.js
+│   │   └── final.js
+│   └── extras/
+│       └── sons.js
 │
 ├── css/                       # Aparência do jogo
 │   ├── base.css
@@ -103,6 +115,8 @@ Reciclando/
 │   ├── lixeiras/
 │   └── icone.svg
 │
+├── sons/                      # Efeitos sonoros
+├── fontes/                    # Fontes e licenças
 └── testes/                    # Testes automatizados em Node.js
 ```
 
@@ -116,24 +130,26 @@ O arquivo `index.html` é o ponto de entrada do jogo e carrega os módulos na or
 - `dados/fases/fase1-casa.js`: configuração da fase Casa.
 - `dados/fases/fase2-escola.js`: configuração da fase Escola.
 - `dados/fases/fase3-cooperativa.js`: configuração da fase Cooperativa.
+- `dados/fases/fase4-centro.js`: configuração da fase Centro de Resíduos Especiais.
+- `dados/sons.js`: configuração dos efeitos sonoros.
+- `dados/creditos.js`: conteúdo dos créditos.
 
 **Lógica e funcionamento:**
 
 - `js/base.js`: estrutura compartilhada e sistema de eventos.
 - `js/regras/`: sorteio, controle da partida, pontuação, contaminação, progressão e validação dos dados.
 - `js/jogo/`: esteira, lixeiras, controles, placar, feedback e interface da partida.
-- `js/telas/`: telas inicial, seleção de fases, abertura, instruções, cards educativos e resultados.
+- `js/telas/`: telas inicial, seleção de fases, abertura, instruções, cards educativos, créditos e resultados, incluindo o resumo final.
+- `js/extras/sons.js`: reprodução dos efeitos sonoros e controle de som.
 - `js/principal.js`: controla o fluxo entre as telas e deve ser carregado por último.
 
 **Interface e recursos:**
 
 - `css/`: estilos gerais, jogo, demais telas e cards.
 - `imagens/`: desenhos dos resíduos, lixeiras, cenários e ícone.
+- `sons/`: arquivos dos três efeitos sonoros.
 - `fontes/`: Londrina Solid e Lexend, incluídas com suas licenças para uso offline.
 - `CREDITOS-DOS-ASSETS.md`: Créditos dos recursos utilizados.
-
-A interface acompanha a referência https://reciclando.vercel.app/, com fontes locais, ícones SVG, painéis de abertura, seleção de fases e estilos responsivos em `css/responsivo.css`. Esta versão mantém as três fases Alpha e inclui créditos acessíveis pelo menu.
-
 
 ## Testes automatizados
 
@@ -144,29 +160,24 @@ node testes/regras.cjs
 node testes/interface.cjs
 ```
 
-Os testes verificam o motor da esteira e a integração dos scripts com um DOM mínimo, incluindo recursos locais, as três fases, pontuação, derrota, pausa, cards e desbloqueio. A aparência deve ser conferida no navegador.
+Os testes existentes na versão Alpha verificam o motor da esteira e a integração dos scripts com um DOM mínimo, incluindo recursos locais, as três primeiras fases, pontuação, derrota, pausa, cards e desbloqueio. Para a versão final, os testes abrangem também a quarta fase, a tela final e os sons. A aparência e o áudio devem ser conferidos no navegador.
 
-## Testes e demonstração do Marco 3
+## Testes e demonstração final
 
-Para demonstrar o funcionamento da versão Alpha, devem ser verificados:
+Para demonstrar o funcionamento da versão final, devem ser verificados:
 
 - Execução do jogo e navegação pelas telas.
 - Descarte correto e incorreto, incluindo a queda de resíduos da esteira.
 - Pontuação, contaminação e condições de vitória e derrota.
-- Cards educativos e desbloqueio sequencial das três fases.
+- Cards educativos e desbloqueio sequencial das quatro fases.
 - Reinício, pausa e progressão entre fases.
+- Efeitos sonoros e controle de som.
+- Tela final e consolidação dos resultados da jornada.
 
 Na tela de seleção de fases, cinco cliques seguidos no título ativam o modo de teste e liberam as fases disponíveis, facilitando a demonstração.
 
 O Trello acompanha as tarefas, validações e eventuais problemas encontrados durante o desenvolvimento.
 
-## Próxima etapa — versão final
+## Apresentação final
 
-Após a apresentação Alpha de 25/11, o cronograma prevê a integração dos recursos restantes:
-
-- Quarta fase: Centro de Resíduos Especiais, com 30 itens e 12 lixeiras.
-- Efeitos sonoros e controle de som.
-- Tela final da jornada.
-- Testes e validação da versão completa.
-
-A entrega final está prevista para **02/12/2026**, com as quatro fases integradas.
+A apresentação final está prevista para **14/12/2026**, com as quatro fases integradas.

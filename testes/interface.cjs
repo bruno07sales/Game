@@ -1,4 +1,4 @@
-// Integra??o dos scripts reais com um DOM m?nimo. N?o substitui inspe??o visual.
+// Integração dos scripts reais
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -74,7 +74,7 @@ avancar(20); assert.equal(R.partida.estado.passaram, passaram);
 R.partida.estado.pausada = false;
 avancar(1);
 R.partida.descartar('invalida'); assert.equal(R.partida.estado.passaram, passaram);
-// Prote??o do clique duplo sobre dois itens presentes.
+// Proteçãoo do clique duplo sobre dois itens presentes.
 comecar(0); avancar(7.1);
 R.partida.descartar('papel'); R.partida.descartar('papel');
 assert.equal(R.partida.estado.passaram, 1);
@@ -87,7 +87,7 @@ assert.equal(R.partida.estado.pontos, 0);
 assert.equal(R.telas.atual, 'resultado');
 assert.equal(R.progresso.podeJogar(1), false);
 // Jornada completa, cards e desbloqueio sequencial.
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 4; i++) {
   comecar(i);
   for (let passo = 0; !R.partida.estado.terminou && passo < 10000; passo++) {
     avancar(0.4);
@@ -97,7 +97,7 @@ for (let i = 0; i < 3; i++) {
   assert.equal(R.partida.estado.acertos, R.dados.fases[i].quantidadeDeItens);
   assert.equal(R.partida.estado.pontos, R.dados.fases[i].quantidadeDeItens * 100);
   avancar(2); assert.equal(R.telas.atual, 'cards');
-  if (i < 2) assert.equal(R.progresso.podeJogar(i + 1), true);
+  if (i < 3) assert.equal(R.progresso.podeJogar(i + 1), true);
 }
-assert.equal(R.progresso.total().pontos, 6000);
-console.log('OK: carregamento real, recursos das três fases, pontuação, derrota, pausa, cliques, cards e desbloqueio.');
+assert.equal(R.progresso.total().pontos, 9000);
+console.log('OK: carregamento real, recursos das quatro fases, pontuação, derrota, pausa, cliques, cards e desbloqueio.');

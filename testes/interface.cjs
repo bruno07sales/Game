@@ -30,7 +30,8 @@ const context = {document, performance: {now: () => agora}, requestAnimationFram
   matchMedia: () => ({matches: true}), addEventListener() {}, setTimeout: fn => fn(), clearTimeout() {}};
 context.window = context;
 const html = fs.readFileSync('index.html', 'utf8');
-for (const [, caminho] of html.matchAll(/<script(?: defer)? src="([^"]+)"/g)) {
+for (const [, src] of html.matchAll(/<script(?: defer)? src="([^"]+)"/g)) {
+  const caminho = src.split('?')[0];
   assert.ok(fs.existsSync(caminho), caminho);
   vm.runInNewContext(fs.readFileSync(caminho, 'utf8'), context, {filename: caminho});
 }
@@ -48,6 +49,8 @@ assert.match(R.icone('pausa'), /<svg/);
 // Ações delegadas usam o contrato local (evento, botão).
 const selecao = palco.children.find(el => el.className === 'tela tela-fases');
 R.fluxo.escolherFase();
+assert.match(selecao.querySelector('[data-lista]').innerHTML, /12 lixeiras, 60 itens/);
+assert.doesNotMatch(selecao.querySelector('[data-lista]').innerHTML, /12 lixeiras, 50 itens/);
 const botaoFase = {dataset: {acao: 'escolher', indice: '0'}};
 selecao.listeners.click.forEach(fn => fn({target: {closest: () => botaoFase}}));
 assert.equal(R.telas.atual, 'abertura');

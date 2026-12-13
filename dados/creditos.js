@@ -1,6 +1,6 @@
 /* ==========================================================================
    RECICLANDO — dados/creditos.js
-   O que aparece na tela "Créditos". Mude os textos à vontade.
+   Dados exibidos na tela de créditos.
    ========================================================================== */
 Reciclando.dados.creditos = {
   descricao: 'Jogo educativo sobre triagem e descarte correto de resíduos.',

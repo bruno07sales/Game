@@ -1,10 +1,10 @@
-# Reciclando — Quatro fases
+# Reciclando — Versão Final
 
 Jogo educativo de coleta seletiva desenvolvido em HTML, CSS e JavaScript, sem engine e sem bibliotecas externas.
 
 **Equipe:** Bruno Araújo Sales, Gabriel Martins da Silva e Pablo Miranda dos Santos.
 
-**Versão atual:** quatro fases jogáveis, com conteúdo e recursos da referência https://reciclando.vercel.app/ e tela final da jornada.
+**Versão final:** quatro fases jogáveis, preparada para a apresentação de 14/12/2026.
 
 ## Executar
 
@@ -27,9 +27,11 @@ O jogador deve classificar corretamente os resíduos que aparecem em uma esteira
 - É possível pausar, reiniciar ou sair da fase durante a partida.
 - O progresso fica apenas na memória. Ao atualizar ou fechar a página, as fases voltam a ficar bloqueadas, exceto Casa.
 
+Efeitos sonoros e controle de som ainda estão pendentes de integração.
+
 Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter/Espaço nos botões). A tecla Esc permite pausar e retomar a partida.
 
-## Fases disponíveis
+## Fases disponíveis na versão final
 
 | Fase | Itens por partida | Tipos de resíduos | Lixeiras | Travessia | Intervalo máximo |
 |---|---:|---:|---:|---:|---:|
@@ -44,13 +46,13 @@ Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter
 
 **Cooperativa de Reciclagem:** introduz papel molhado, embalagens com líquido e pilhas, que exigem destinação específica.
 
-**Centro de Resíduos Especiais:** reúne os materiais anteriores e introduz eletrônicos, lâmpadas, medicamentos, produtos perigosos e resíduos hospitalares. As 12 lixeiras se organizam em duas linhas, separando destinos comuns e especiais.
+**Centro de Resíduos Especiais:** reúne os resíduos das fases anteriores e introduz eletrônicos, lâmpadas, medicamentos, produtos perigosos e materiais de saúde, que exigem pontos de coleta específicos.
 
 As quatro fases totalizam 90 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase.
 
 O primeiro item entra aproximadamente um segundo após o início. Os intervalos da tabela representam o tempo máximo previsto entre entradas, podendo ser reduzidos quando a esteira fica vazia.
 
-Após vencer a quarta fase e consultar os cards e resultados, o jogador pode abrir o resumo final, com pontuação, acertos, erros e contaminação média das fases concluídas.
+Após vencer a quarta fase, o jogador pode acessar a tela final da jornada, que apresenta a pontuação total, os acertos, os erros e a contaminação média, além do resultado de cada fase.
 
 ## Estrutura do projeto
 
@@ -58,16 +60,18 @@ Após vencer a quarta fase e consultar os cards e resultados, o jogador pode abr
 Reciclando/
 ├── index.html                 # Entrada principal do jogo
 ├── README.md                  # Documentação do projeto
-├── CREDITOS-DOS-ASSETS.md    # Créditos dos recursos
+├── CREDITOS-DOS-ASSETS.md     # Créditos dos recursos
 │
 ├── dados/                     # Configurações e conteúdo
 │   ├── config.js
 │   ├── itens.js
 │   ├── lixeiras.js
+│   ├── creditos.js
 │   └── fases/
 │       ├── fase1-casa.js
 │       ├── fase2-escola.js
-│       └── fase3-cooperativa.js
+│       ├── fase3-cooperativa.js
+│       └── fase4-centro.js
 │
 ├── js/                        # Lógica e funcionamento
 │   ├── base.js
@@ -86,13 +90,16 @@ Reciclando/
 │   │   ├── controles.js
 │   │   ├── placar.js
 │   │   └── retorno.js
-│   └── telas/
-│       ├── inicial.js
-│       ├── como-jogar.js
-│       ├── fases.js
-│       ├── abertura.js
-│       ├── cards.js
-│       └── resultado.js
+│   ├── telas/
+│   │   ├── inicial.js
+│   │   ├── como-jogar.js
+│   │   ├── creditos.js
+│   │   ├── fases.js
+│   │   ├── abertura.js
+│   │   ├── cards.js
+│   │   ├── resultado.js
+│   │   └── final.js
+│   └── extras/
 │
 ├── css/                       # Aparência do jogo
 │   ├── base.css
@@ -106,6 +113,7 @@ Reciclando/
 │   ├── lixeiras/
 │   └── icone.svg
 │
+├── fontes/                    # Fontes e licenças
 └── testes/                    # Testes automatizados em Node.js
 ```
 
@@ -119,13 +127,15 @@ O arquivo `index.html` é o ponto de entrada do jogo e carrega os módulos na or
 - `dados/fases/fase1-casa.js`: configuração da fase Casa.
 - `dados/fases/fase2-escola.js`: configuração da fase Escola.
 - `dados/fases/fase3-cooperativa.js`: configuração da fase Cooperativa.
+- `dados/fases/fase4-centro.js`: configuração da fase Centro de Resíduos Especiais.
+- `dados/creditos.js`: conteúdo dos créditos.
 
 **Lógica e funcionamento:**
 
 - `js/base.js`: estrutura compartilhada e sistema de eventos.
 - `js/regras/`: sorteio, controle da partida, pontuação, contaminação, progressão e validação dos dados.
 - `js/jogo/`: esteira, lixeiras, controles, placar, feedback e interface da partida.
-- `js/telas/`: telas inicial, seleção de fases, abertura, instruções, cards educativos e resultados.
+- `js/telas/`: telas inicial, seleção de fases, abertura, instruções, cards educativos, créditos e resultados, incluindo o resumo final.
 - `js/principal.js`: controla o fluxo entre as telas e deve ser carregado por último.
 
 **Interface e recursos:**
@@ -134,9 +144,6 @@ O arquivo `index.html` é o ponto de entrada do jogo e carrega os módulos na or
 - `imagens/`: desenhos dos resíduos, lixeiras, cenários e ícone.
 - `fontes/`: Londrina Solid e Lexend, incluídas com suas licenças para uso offline.
 - `CREDITOS-DOS-ASSETS.md`: Créditos dos recursos utilizados.
-
-A interface acompanha a referência https://reciclando.vercel.app/, com fontes locais, ícones SVG, painéis de abertura, seleção de fases e estilos responsivos em `css/responsivo.css`. Esta versão inclui as quatro fases, a tela final e créditos acessíveis pelo menu.
-
 
 ## Testes automatizados
 
@@ -147,27 +154,24 @@ node testes/regras.cjs
 node testes/interface.cjs
 ```
 
-Os testes verificam o motor da esteira e a integração dos scripts com um DOM mínimo, incluindo recursos locais, as quatro fases, pontuação, derrota, pausa, cards, desbloqueio, as 12 lixeiras e a tela final. A aparência deve ser conferida no navegador.
+Os testes verificam o motor da esteira e a integração dos scripts com um DOM mínimo, incluindo recursos locais, as quatro fases, pontuação, derrota, pausa, cards, desbloqueio e tela final. A aparência deve ser conferida no navegador.
 
-## Testes e demonstração do Marco 3
+## Testes e demonstração final
 
-Para demonstrar o funcionamento da versão Alpha, devem ser verificados:
+Para demonstrar o funcionamento da versão final, devem ser verificados:
 
 - Execução do jogo e navegação pelas telas.
 - Descarte correto e incorreto, incluindo a queda de resíduos da esteira.
 - Pontuação, contaminação e condições de vitória e derrota.
 - Cards educativos e desbloqueio sequencial das quatro fases.
 - Reinício, pausa e progressão entre fases.
+- Efeitos sonoros e controle de som, quando integrados.
+- Tela final e consolidação dos resultados da jornada.
 
 Na tela de seleção de fases, cinco cliques seguidos no título ativam o modo de teste e liberam as fases disponíveis, facilitando a demonstração.
 
 O Trello acompanha as tarefas, validações e eventuais problemas encontrados durante o desenvolvimento.
 
-## Próxima etapa — versão final
+## Apresentação final
 
-Após a apresentação Alpha de 25/11, o cronograma prevê a integração dos recursos restantes:
-
-- Efeitos sonoros e controle de som.
-- Testes e validação da versão completa.
-
-A entrega final está prevista para **02/12/2026**, com as quatro fases integradas.
+A apresentação final está prevista para **14/12/2026**, com as quatro fases integradas.

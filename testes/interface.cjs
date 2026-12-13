@@ -1,4 +1,4 @@
-// Integra??o dos scripts reais com um DOM m?nimo. N?o substitui inspe??o visual.
+// Integração dos scripts reais
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -74,7 +74,7 @@ avancar(20); assert.equal(R.partida.estado.passaram, passaram);
 R.partida.estado.pausada = false;
 avancar(1);
 R.partida.descartar('invalida'); assert.equal(R.partida.estado.passaram, passaram);
-// Prote??o do clique duplo sobre dois itens presentes.
+// Proteçãoo do clique duplo sobre dois itens presentes.
 comecar(0); avancar(7.1);
 R.partida.descartar('papel'); R.partida.descartar('papel');
 assert.equal(R.partida.estado.passaram, 1);

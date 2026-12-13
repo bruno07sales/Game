@@ -44,6 +44,7 @@
         <div><dt>Contaminação</dt><dd>${resultado.contaminacao}%</dd><dd class="numeros-nota">${esc(nivel)}</dd></div>
       </dl>
 
+      ${resultado.bonusConclusao ? '<p class="resultado-total">Inclui bônus de conclusão: <strong>' + R.util.numero(resultado.bonusConclusao) + ' pontos</strong></p>' : ''}
       ${total ? '<p class="resultado-total">Total da jornada: <strong>' + R.util.numero(total.pontos) + ' pontos</strong></p>' : ''}
 
       <div class="resultado-botoes">

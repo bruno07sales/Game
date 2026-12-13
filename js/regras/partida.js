@@ -85,9 +85,12 @@
   function finalizar() {
     if (estado.terminou) return;
     estado.terminou = true;
+    const bonusConclusao = estado.lotePerdido ? 0 : estado.fase.bonusConclusao || 0;
+    estado.pontos += bonusConclusao;
+    R.eventos.emitir('estado-mudou', estado);
     const resultado = {fase: estado.fase, indiceDaFase: indice, pontos: estado.pontos,
       contaminacao: estado.contaminacao, total: estado.total, acertos: estado.acertos,
-      erros: estado.erros, quedas: estado.quedas, descartesIncorretos: estado.descartesIncorretos,
+      erros: estado.erros, quedas: estado.quedas, descartesIncorretos: estado.descartesIncorretos, bonusConclusao,
       errosPorItem: Array.from(erros.values()), venceu: !estado.lotePerdido};
     R.eventos.emitir('fase-terminada', resultado);
   }

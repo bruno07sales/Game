@@ -114,12 +114,14 @@ for (let i = 0; i < R.dados.fases.length; i++) {
     if (entrada) R.partida.descartar(entrada.item.lixeira);
   }
   assert.equal(R.partida.estado.acertos, R.dados.fases[i].quantidadeDeItens);
-  assert.equal(R.partida.estado.pontos, R.dados.fases[i].quantidadeDeItens * 100);
+  assert.equal(R.partida.estado.pontos, R.dados.fases[i].quantidadeDeItens * 100 + (R.dados.fases[i].bonusConclusao || 0));
   avancar(2); assert.equal(R.telas.atual, 'cards');
   if (i < R.dados.fases.length - 1) assert.equal(R.progresso.podeJogar(i + 1), true);
 }
-assert.equal(R.progresso.total().pontos, 11000);
-assert.equal(R.progresso.total().acertos, 110);
+assert.equal(R.progresso.total().pontos, 13000);
+assert.equal(R.progresso.total().acertos, 120);
+assert.equal(R.progresso.resultadoDa(R.dados.fases[3]).pontos, 7000);
+assert.equal(R.progresso.resultadoDa(R.dados.fases[3]).bonusConclusao, 1000);
 assert.equal(R.progresso.total().erros, 0);
 assert.equal(R.progresso.total().quedas, 0);
 assert.equal(R.progresso.total().descartesIncorretos, 0);
@@ -127,7 +129,7 @@ assert.equal(R.progresso.total().contaminacao, 0);
 const centro = R.dados.fases[3];
 assert.equal(centro.lixeiras.length, 12);
 assert.equal(centro.itens.length, 21);
-assert.equal(centro.quantidadeDeItens, 50);
+assert.equal(centro.quantidadeDeItens, 60);
 // Ritmo progressivo: entradas pela origem, velocidade crescente e até quatro produtos.
 const motorProgressivo = R.criarPartida({
   itens: centro.itens.map(R.item), lixeiras: centro.lixeiras.map(R.lixeira),
@@ -153,12 +155,12 @@ for (let passo = 0; !motorProgressivo.estado.terminou && passo < 20000; passo++)
   if (estado.itens[0]?.progresso > 0.9) motorProgressivo.descartar(estado.itens[0].item.lixeira);
 }
 assert.equal(motorProgressivo.estado.terminou, true);
-assert.equal(motorProgressivo.estado.passaram, 50);
-assert.equal(ritmos.get(40).travessia, 5.5);
-assert.equal(ritmos.get(49).travessia, 3.5);
-assert.ok(Math.abs(ritmos.get(49).intervalo - 0.7) < 1e-9);
-const aceleracaoNormal = 1 / ritmos.get(39).travessia - 1 / ritmos.get(38).travessia;
-const aceleracaoFinal = 1 / ritmos.get(41).travessia - 1 / ritmos.get(40).travessia;
+assert.equal(motorProgressivo.estado.passaram, 60);
+assert.equal(ritmos.get(50).travessia, 5.5);
+assert.equal(ritmos.get(59).travessia, 2.8);
+assert.ok(Math.abs(ritmos.get(59).intervalo - 0.55) < 1e-9);
+const aceleracaoNormal = 1 / ritmos.get(49).travessia - 1 / ritmos.get(48).travessia;
+const aceleracaoFinal = 1 / ritmos.get(51).travessia - 1 / ritmos.get(50).travessia;
 assert.ok(aceleracaoFinal > aceleracaoNormal);
 assert.equal(maiorQuantidade, 4);
 assert.deepEqual([...limitesVistos], [1, 2, 3, 4]);
@@ -193,6 +195,7 @@ for (let erro = 1; erro <= 10; erro++) {
 }
 avancar(2);
 assert.equal(R.telas.atual, 'resultado');
+assert.equal(R.partida.estado.pontos, 0);
 comecar(0);
 assert.equal(R.contaminacao.partes(), 5);
 assert.equal(R.contaminacao.regra().porErro, 20);

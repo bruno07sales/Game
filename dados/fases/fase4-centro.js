@@ -63,7 +63,8 @@ Reciclando.dados.fases.push({
 
   emDobro: ['pilha', 'celular-antigo', 'lampada', 'medicamento-vencido', 'embalagem-quimica', 'seringa'],
 
-  quantidadeDeItens: 50,
+  quantidadeDeItens: 60,
+  bonusConclusao: 1000,
   contaminacao: { porErro: 10 },
   prepararLixeiras: true,
 
@@ -72,7 +73,7 @@ Reciclando.dados.fases.push({
     intervalo: 3,
     progressao: {
       travessiaFinal: 5.5, intervaloFinal: 1.1, itensPorNivel: 6,
-      retaFinal: { quantidade: 10, travessiaFinal: 3.5, intervaloFinal: 0.7 }
+      retaFinal: { quantidade: 10, travessiaFinal: 2.8, intervaloFinal: 0.55 }
     },
     adiantarComEsteiraVazia: false,
     maximoNaEsteira: 4
@@ -80,7 +81,7 @@ Reciclando.dados.fases.push({
 
   abertura: {
     resumo: 'Aqui chegam os resíduos que não podem ir para a coleta comum, misturados com os que você já conhece.',
-    novidade: 'São 50 produtos entrando pelo início da esteira. A velocidade e a quantidade aumentam até quatro itens simultâneos. Nos dez últimos, a aceleração fica ainda mais forte! Observe as lixeiras e confirme quando estiver pronto.'
+    novidade: 'São 60 produtos e até 7.000 pontos: 100 por acerto e 1.000 de bônus ao concluir. A velocidade aumenta até o último produto, com aceleração ainda mais forte nos dez últimos e até quatro itens simultâneos. Observe as lixeiras e confirme quando estiver pronto.'
   },
 
   cardsPadrao: ['celular-antigo', 'lampada', 'medicamento-vencido']

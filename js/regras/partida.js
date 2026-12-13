@@ -28,20 +28,21 @@
       if (estado.terminou || !Number.isFinite(dt) || dt <= 0) return quedas;
       const epsilon = 1e-9;
       while (dt > epsilon && !estado.terminou) {
-        const ateEntrada = proximo < fila.length ? Math.max(0, espera) : Infinity;
+        const temEspaco = estado.itens.length < (tempos.maximoNaEsteira || Infinity);
+        const ateEntrada = proximo < fila.length && temEspaco ? Math.max(0, espera) : Infinity;
         const ateQueda = estado.itens.length
           ? Math.max(0, (1 - estado.itens[0].progresso) * dados.esteira.travessia) : Infinity;
         const passo = Math.min(dt, ateEntrada, ateQueda);
         dt -= passo; espera -= passo;
         estado.itens.forEach(e => { e.progresso += passo / dados.esteira.travessia; });
         while (estado.itens.length && estado.itens[0].progresso >= 1 - epsilon) quedas.push(retirar(null));
-        if (espera <= epsilon && proximo < fila.length) {
-          const quantidade = proximo === 0 ? Math.min(fila.length, tempos.itensIniciais || 1) : 1;
+        if (espera <= epsilon && proximo < fila.length && estado.itens.length < (tempos.maximoNaEsteira || Infinity)) {
+          const quantidade = proximo === 0 ? Math.min(fila.length, tempos.itensIniciais || 1, tempos.maximoNaEsteira || Infinity) : 1;
           for (let i = 0; i < quantidade; i++) {
             estado.itens.push({ numero: ++numero, item: fila[proximo++],
               progresso: (quantidade - i - 1) * dados.esteira.intervalo / dados.esteira.travessia });
           }
-          espera += dados.esteira.intervalo;
+          espera = dados.esteira.intervalo;
         }
       }
       return quedas;

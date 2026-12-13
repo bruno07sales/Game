@@ -102,12 +102,18 @@ for (let i = 0; i < R.dados.fases.length; i++) {
     jogo.listeners.click.forEach(fn => fn({target: {closest: () => botaoPronto}}));
     assert.equal(R.partida.estado.preparando, false);
     avancar(1.1);
-    assert.equal(R.partida.estado.naEsteira.length, 3);
+    assert.equal(R.partida.estado.naEsteira.length, 4);
     assert.ok(R.partida.estado.naEsteira[0].progresso > R.partida.estado.naEsteira[1].progresso);
     assert.ok(R.partida.estado.naEsteira[1].progresso > R.partida.estado.naEsteira[2].progresso);
+    assert.ok(R.partida.estado.naEsteira[2].progresso > R.partida.estado.naEsteira[3].progresso);
+    const distancia = R.partida.estado.naEsteira[0].progresso - R.partida.estado.naEsteira[1].progresso;
+    assert.ok(Math.abs(distancia - 0.2) < 1e-9);
+    avancar(1.2);
+    assert.equal(R.partida.estado.naEsteira.length, 4);
   }
   for (let passo = 0; !R.partida.estado.terminou && passo < 10000; passo++) {
     avancar(0.4);
+    if (i === 3) assert.ok(R.partida.estado.naEsteira.length <= 4);
     const entrada = R.partida.estado.naEsteira[0];
     if (entrada) R.partida.descartar(entrada.item.lixeira);
   }

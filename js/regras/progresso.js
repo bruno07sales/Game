@@ -9,7 +9,16 @@
     resultadoDa: fase => resultados.get(R.dados.fases.indexOf(fase)) || null,
     liberarTodas() { liberada = R.dados.fases.length - 1; this.modoDeTeste = true; },
     liberarTudo() { this.liberarTodas(); },
-    total() { return {fasesConcluidas: resultados.size, pontos: Array.from(resultados.values()).reduce((s, r) => s + r.pontos, 0)}; }
+    total() {
+      const total = {fasesConcluidas: resultados.size, pontos: 0, acertos: 0, erros: 0,
+        descartesIncorretos: 0, quedas: 0, contaminacao: 0};
+      resultados.forEach(resultado => {
+        for (const campo of ['pontos', 'acertos', 'erros', 'descartesIncorretos', 'quedas', 'contaminacao'])
+          total[campo] += resultado[campo] || 0;
+      });
+      total.contaminacao = resultados.size ? Math.round(total.contaminacao / resultados.size) : 0;
+      return total;
+    }
   };
   R.eventos.ouvir('fase-terminada', resultado => {
     if (resultado.venceu) {

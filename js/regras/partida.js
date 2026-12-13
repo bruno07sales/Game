@@ -64,7 +64,8 @@
     estado.terminou = true;
     const resultado = {fase: estado.fase, indiceDaFase: indice, pontos: estado.pontos,
       contaminacao: estado.contaminacao, total: estado.total, acertos: estado.acertos,
-      erros: estado.erros, errosPorItem: Array.from(erros.values()), venceu: !estado.lotePerdido};
+      erros: estado.erros, quedas: estado.quedas, descartesIncorretos: estado.descartesIncorretos,
+      errosPorItem: Array.from(erros.values()), venceu: !estado.lotePerdido};
     R.eventos.emitir('fase-terminada', resultado);
   }
   function registrar(jogada) {
@@ -75,6 +76,8 @@
     if (jogada.acertou) estado.acertos++;
     else {
       estado.erros++;
+      if (jogada.caiu) estado.quedas++;
+      else estado.descartesIncorretos++;
       const erro = erros.get(jogada.item.id) || {item: jogada.item, vezes: 0};
       erro.vezes++; erro.lixeira = jogada.lixeiraEscolhida; erros.set(jogada.item.id, erro);
     }
@@ -91,7 +94,7 @@
       motor = R.criarPartida({itens: fase.itens.map(R.item), lixeiras: fase.lixeiras.map(R.lixeira),
         esteira: {...R.dados.config.esteira, ...fase.esteira, quantidade: fase.quantidadeDeItens, esperaInicial: R.dados.config.esteira.esperaInicial}});
       Object.assign(estado, {fase, terminou: false, pausada: false, pontos: 0, contaminacao: 0,
-        lotePerdido: false, acertos: 0, erros: 0, total: fase.quantidadeDeItens});
+        lotePerdido: false, acertos: 0, erros: 0, quedas: 0, descartesIncorretos: 0, total: fase.quantidadeDeItens});
       erros = new Map(); ultimoDescarte = -Infinity; ultimaLixeira = null;
       sincronizar();
       R.eventos.emitir('fase-iniciada', {fase, indice: i});

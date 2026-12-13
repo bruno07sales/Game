@@ -1,10 +1,10 @@
-# Reciclando — Versão Alpha (Marco 3)
+# Reciclando — Quatro fases
 
 Jogo educativo de coleta seletiva desenvolvido em HTML, CSS e JavaScript, sem engine e sem bibliotecas externas.
 
 **Equipe:** Bruno Araújo Sales, Gabriel Martins da Silva e Pablo Miranda dos Santos.
 
-**Versão atual:** Alpha, com três fases jogáveis, preparada para a apresentação de 25/11/2026.
+**Versão atual:** quatro fases jogáveis, com conteúdo e recursos da referência https://reciclando.vercel.app/ e tela final da jornada.
 
 ## Executar
 
@@ -29,13 +29,14 @@ O jogador deve classificar corretamente os resíduos que aparecem em uma esteira
 
 Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter/Espaço nos botões). A tecla Esc permite pausar e retomar a partida.
 
-## Fases disponíveis na versão Alpha
+## Fases disponíveis
 
 | Fase | Itens por partida | Tipos de resíduos | Lixeiras | Travessia | Intervalo máximo |
 |---|---:|---:|---:|---:|---:|
 | 1. Casa | 15 | 8 | 4 | 12 s | 6 s |
 | 2. Escola | 20 | 11 | 5 | 10 s | 5 s |
 | 3. Cooperativa de Reciclagem | 25 | 14 | 6 | 8 s | 4 s |
+| 4. Centro de Resíduos Especiais | 30 | 21 | 12 | 7 s | 3,5 s |
 
 **Casa:** apresenta a separação entre papel, plástico, orgânicos e rejeitos, destacando a diferença entre materiais limpos e contaminados.
 
@@ -43,11 +44,13 @@ Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter
 
 **Cooperativa de Reciclagem:** introduz papel molhado, embalagens com líquido e pilhas, que exigem destinação específica.
 
-As três fases totalizam 60 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase.
+**Centro de Resíduos Especiais:** reúne os materiais anteriores e introduz eletrônicos, lâmpadas, medicamentos, produtos perigosos e resíduos hospitalares. As 12 lixeiras se organizam em duas linhas, separando destinos comuns e especiais.
+
+As quatro fases totalizam 90 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase.
 
 O primeiro item entra aproximadamente um segundo após o início. Os intervalos da tabela representam o tempo máximo previsto entre entradas, podendo ser reduzidos quando a esteira fica vazia.
 
-Após vencer a terceira fase, o jogador pode consultar os resultados e retornar à seleção de fases. A tela final da jornada completa será integrada posteriormente.
+Após vencer a quarta fase e consultar os cards e resultados, o jogador pode abrir o resumo final, com pontuação, acertos, erros e contaminação média das fases concluídas.
 
 ## Estrutura do projeto
 
@@ -132,7 +135,7 @@ O arquivo `index.html` é o ponto de entrada do jogo e carrega os módulos na or
 - `fontes/`: Londrina Solid e Lexend, incluídas com suas licenças para uso offline.
 - `CREDITOS-DOS-ASSETS.md`: Créditos dos recursos utilizados.
 
-A interface acompanha a referência https://reciclando.vercel.app/, com fontes locais, ícones SVG, painéis de abertura, seleção de fases e estilos responsivos em `css/responsivo.css`. Esta versão mantém as três fases Alpha e inclui créditos acessíveis pelo menu.
+A interface acompanha a referência https://reciclando.vercel.app/, com fontes locais, ícones SVG, painéis de abertura, seleção de fases e estilos responsivos em `css/responsivo.css`. Esta versão inclui as quatro fases, a tela final e créditos acessíveis pelo menu.
 
 
 ## Testes automatizados
@@ -144,7 +147,7 @@ node testes/regras.cjs
 node testes/interface.cjs
 ```
 
-Os testes verificam o motor da esteira e a integração dos scripts com um DOM mínimo, incluindo recursos locais, as três fases, pontuação, derrota, pausa, cards e desbloqueio. A aparência deve ser conferida no navegador.
+Os testes verificam o motor da esteira e a integração dos scripts com um DOM mínimo, incluindo recursos locais, as quatro fases, pontuação, derrota, pausa, cards, desbloqueio, as 12 lixeiras e a tela final. A aparência deve ser conferida no navegador.
 
 ## Testes e demonstração do Marco 3
 
@@ -153,7 +156,7 @@ Para demonstrar o funcionamento da versão Alpha, devem ser verificados:
 - Execução do jogo e navegação pelas telas.
 - Descarte correto e incorreto, incluindo a queda de resíduos da esteira.
 - Pontuação, contaminação e condições de vitória e derrota.
-- Cards educativos e desbloqueio sequencial das três fases.
+- Cards educativos e desbloqueio sequencial das quatro fases.
 - Reinício, pausa e progressão entre fases.
 
 Na tela de seleção de fases, cinco cliques seguidos no título ativam o modo de teste e liberam as fases disponíveis, facilitando a demonstração.
@@ -164,9 +167,7 @@ O Trello acompanha as tarefas, validações e eventuais problemas encontrados du
 
 Após a apresentação Alpha de 25/11, o cronograma prevê a integração dos recursos restantes:
 
-- Quarta fase: Centro de Resíduos Especiais, com 30 itens e 12 lixeiras.
 - Efeitos sonoros e controle de som.
-- Tela final da jornada.
 - Testes e validação da versão completa.
 
 A entrega final está prevista para **02/12/2026**, com as quatro fases integradas.

@@ -87,7 +87,8 @@ assert.equal(R.partida.estado.pontos, 0);
 assert.equal(R.telas.atual, 'resultado');
 assert.equal(R.progresso.podeJogar(1), false);
 // Jornada completa, cards e desbloqueio sequencial.
-for (let i = 0; i < 3; i++) {
+assert.equal(R.dados.fases.length, 4);
+for (let i = 0; i < R.dados.fases.length; i++) {
   comecar(i);
   for (let passo = 0; !R.partida.estado.terminou && passo < 10000; passo++) {
     avancar(0.4);
@@ -97,7 +98,23 @@ for (let i = 0; i < 3; i++) {
   assert.equal(R.partida.estado.acertos, R.dados.fases[i].quantidadeDeItens);
   assert.equal(R.partida.estado.pontos, R.dados.fases[i].quantidadeDeItens * 100);
   avancar(2); assert.equal(R.telas.atual, 'cards');
-  if (i < 2) assert.equal(R.progresso.podeJogar(i + 1), true);
+  if (i < R.dados.fases.length - 1) assert.equal(R.progresso.podeJogar(i + 1), true);
 }
-assert.equal(R.progresso.total().pontos, 6000);
-console.log('OK: carregamento real, recursos das três fases, pontuação, derrota, pausa, cliques, cards e desbloqueio.');
+assert.equal(R.progresso.total().pontos, 9000);
+assert.equal(R.progresso.total().acertos, 90);
+assert.equal(R.progresso.total().erros, 0);
+assert.equal(R.progresso.total().quedas, 0);
+assert.equal(R.progresso.total().descartesIncorretos, 0);
+assert.equal(R.progresso.total().contaminacao, 0);
+const centro = R.dados.fases[3];
+assert.equal(centro.lixeiras.length, 12);
+assert.equal(centro.itens.length, 21);
+const lixeiras = R.telaJogo.area('lixeiras');
+assert.equal(lixeiras.dataset.linhas, 2);
+assert.equal((lixeiras.innerHTML.match(/data-lixeira=/g) || []).length, 12);
+R.fluxo.seguir({indiceDaFase: 3});
+assert.equal(R.telas.atual, 'final');
+const final = palco.children.find(el => el.className === 'tela tela-final');
+assert.match(final.querySelector('[data-painel]').innerHTML, /Centro de Resíduos Especiais/);
+assert.doesNotMatch(final.querySelector('[data-painel]').innerHTML, /undefined|NaN/);
+console.log('OK: quatro fases, recursos locais, pontuação, derrota, pausa, cards, desbloqueio e conclusão da jornada.');

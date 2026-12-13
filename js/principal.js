@@ -7,7 +7,7 @@
     jogar(indice) { if (R.progresso.podeJogar(indice)) R.telas.mostrar('abertura', indice); },
     resultado(resultado) { R.telas.mostrar('resultado', resultado); },
     temProxima(resultado) { return resultado.indiceDaFase + 1 < R.dados.fases.length; },
-    seguir(resultado) { if (this.temProxima(resultado)) this.jogar(resultado.indiceDaFase + 1); else this.escolherFase(); }
+    seguir(resultado) { if (this.temProxima(resultado)) this.jogar(resultado.indiceDaFase + 1); else R.telas.mostrar('final'); }
   };
   let pendente = null, espera = 0;
   R.eventos.ouvir('fase-terminada', resultado => { pendente = resultado; espera = R.dados.config.esteira.esperaNoFim; });

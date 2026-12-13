@@ -67,7 +67,7 @@
         </li>
         <li>
           <strong>Não contamine o lote.</strong>
-          Cada erro contamina o lote em ${config.contaminacao.porErro}%, e deixar o item cair da esteira também é erro.
+          Cada erro contamina o lote em ${config.contaminacao.porErro}% nas primeiras fases e em 10% na última (derrota no 10º erro). Deixar o item cair da esteira também é erro.
           Com ${config.contaminacao.limite}%, o lote é perdido e a fase recomeça.
         </li>
         <li>

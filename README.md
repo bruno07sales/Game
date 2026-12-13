@@ -19,7 +19,7 @@ O jogador deve classificar corretamente os resíduos que aparecem em uma esteira
 - O jogador clica diretamente na lixeira desejada. Não é necessário selecionar ou arrastar os resíduos.
 - O item descartado é o que está mais próximo do fim da esteira, identificado por uma seta.
 - Acertos concedem 100 pontos. Erros retiram 50 pontos, sem permitir pontuação negativa.
-- Cada erro aumenta a contaminação em 20%. Ao atingir 100%, a fase termina em derrota.
+- Cada erro aumenta a contaminação em 20% nas três primeiras fases (derrota no 5º erro) e em 10% na última (derrota no 10º erro). Ao atingir 100%, a fase termina em derrota.
 - Itens que chegam ao final da esteira sem serem descartados também contam como erros.
 - A esteira fica progressivamente mais rápida nas fases seguintes.
 - Ao vencer uma fase, são apresentados três cards educativos, priorizando os resíduos classificados incorretamente.
@@ -38,7 +38,7 @@ Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter
 | 1. Casa | 15 | 8 | 4 | 12 s | 6 s |
 | 2. Escola | 20 | 11 | 5 | 10 s | 5 s |
 | 3. Cooperativa de Reciclagem | 25 | 14 | 6 | 8 s | 4 s |
-| 4. Centro de Resíduos Especiais | 30 | 21 | 12 | 9 → 5,5 s | 3 → 1,1 s |
+| 4. Centro de Resíduos Especiais | 50 | 21 | 12 | 9 → 5,5 → 3,5 s | 3 → 1,1 → 0,7 s |
 
 Na última fase, as lixeiras ficam destacadas e a esteira aguarda a confirmação “Estou pronto — começar”, sem limite de tempo para observar suas posições. Os produtos entram um a um pelo início. A velocidade aumenta conforme os itens são classificados, e o limite simultâneo sobe de um para dois, três e quatro itens a cada seis descartes. Novos produtos aguardam espaço quando a esteira está cheia; as posições das lixeiras permanecem fixas.
 
@@ -50,7 +50,7 @@ Na última fase, as lixeiras ficam destacadas e a esteira aguarda a confirmaçã
 
 **Centro de Resíduos Especiais:** reúne os resíduos das fases anteriores e introduz eletrônicos, lâmpadas, medicamentos, produtos perigosos e materiais de saúde, que exigem pontos de coleta específicos.
 
-As quatro fases totalizam 90 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase.
+As quatro fases totalizam 110 ocorrências de resíduos em uma jornada completa, considerando uma tentativa por fase. Na quarta fase, os dez últimos itens têm aceleração mais intensa: a travessia cai de 5,5 para 3,5 segundos e o intervalo entre entradas chega a 0,7 segundo, respeitando o limite de quatro produtos simultâneos.
 
 O primeiro item entra aproximadamente um segundo após o início. Os intervalos da tabela representam o tempo máximo previsto entre entradas, podendo ser reduzidos quando a esteira fica vazia.
 

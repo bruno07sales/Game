@@ -118,8 +118,8 @@ for (let i = 0; i < R.dados.fases.length; i++) {
   avancar(2); assert.equal(R.telas.atual, 'cards');
   if (i < R.dados.fases.length - 1) assert.equal(R.progresso.podeJogar(i + 1), true);
 }
-assert.equal(R.progresso.total().pontos, 9000);
-assert.equal(R.progresso.total().acertos, 90);
+assert.equal(R.progresso.total().pontos, 11000);
+assert.equal(R.progresso.total().acertos, 110);
 assert.equal(R.progresso.total().erros, 0);
 assert.equal(R.progresso.total().quedas, 0);
 assert.equal(R.progresso.total().descartesIncorretos, 0);
@@ -127,6 +127,7 @@ assert.equal(R.progresso.total().contaminacao, 0);
 const centro = R.dados.fases[3];
 assert.equal(centro.lixeiras.length, 12);
 assert.equal(centro.itens.length, 21);
+assert.equal(centro.quantidadeDeItens, 50);
 // Ritmo progressivo: entradas pela origem, velocidade crescente e até quatro produtos.
 const motorProgressivo = R.criarPartida({
   itens: centro.itens.map(R.item), lixeiras: centro.lixeiras.map(R.lixeira),
@@ -134,22 +135,31 @@ const motorProgressivo = R.criarPartida({
 });
 const limitesVistos = new Set();
 let maiorQuantidade = 0, travessiaAnterior = 9;
+const ritmos = new Map();
 for (let passo = 0; !motorProgressivo.estado.terminou && passo < 20000; passo++) {
   const vistos = new Set(motorProgressivo.estado.itens.map(item => item.numero));
   const quedas = motorProgressivo.atualizar(0.05);
   assert.equal(quedas.length, 0);
   const estado = motorProgressivo.estado;
+  ritmos.set(estado.passaram, {travessia: estado.travessiaAtual, intervalo: estado.intervaloAtual});
   limitesVistos.add(estado.limiteAtual);
   maiorQuantidade = Math.max(maiorQuantidade, estado.itens.length);
   assert.ok(estado.itens.length <= estado.limiteAtual);
   assert.ok(estado.travessiaAtual <= travessiaAnterior);
   travessiaAnterior = estado.travessiaAtual;
   for (const item of estado.itens) {
-    if (!vistos.has(item.numero)) assert.ok(item.progresso < 0.01);
+    if (!vistos.has(item.numero)) assert.ok(item.progresso <= 0.05 / estado.travessiaAtual + 1e-9);
   }
   if (estado.itens[0]?.progresso > 0.9) motorProgressivo.descartar(estado.itens[0].item.lixeira);
 }
 assert.equal(motorProgressivo.estado.terminou, true);
+assert.equal(motorProgressivo.estado.passaram, 50);
+assert.equal(ritmos.get(40).travessia, 5.5);
+assert.equal(ritmos.get(49).travessia, 3.5);
+assert.ok(Math.abs(ritmos.get(49).intervalo - 0.7) < 1e-9);
+const aceleracaoNormal = 1 / ritmos.get(39).travessia - 1 / ritmos.get(38).travessia;
+const aceleracaoFinal = 1 / ritmos.get(41).travessia - 1 / ritmos.get(40).travessia;
+assert.ok(aceleracaoFinal > aceleracaoNormal);
 assert.equal(maiorQuantidade, 4);
 assert.deepEqual([...limitesVistos], [1, 2, 3, 4]);
 assert.ok(motorProgressivo.estado.travessiaAtual < 9);
@@ -165,4 +175,25 @@ assert.equal(R.telas.atual, 'final');
 const final = palco.children.find(el => el.className === 'tela tela-final');
 assert.match(final.querySelector('[data-painel]').innerHTML, /Centro de Resíduos Especiais/);
 assert.doesNotMatch(final.querySelector('[data-painel]').innerHTML, /undefined|NaN/);
+comecar(3);
+assert.match(abertura.querySelector('[data-painel]').innerHTML, /10º erro/);
+assert.equal(R.contaminacao.partes(), 10);
+const pronto = {dataset: {acao: 'pronto'}};
+R.telaJogo.elemento.listeners.click.forEach(fn => fn({target: {closest: () => pronto}}));
+for (let erro = 1; erro <= 10; erro++) {
+  for (let passo = 0; !R.partida.estado.naEsteira.length && passo < 100; passo++) avancar(0.1);
+  const entrada = R.partida.estado.naEsteira[0];
+  const errada = centro.lixeiras.find(id => id !== entrada.item.lixeira);
+  R.partida.descartar(errada);
+  assert.equal(R.partida.estado.erros, erro);
+  assert.equal(R.partida.estado.contaminacao, erro * 10);
+  assert.equal(R.contaminacao.errosRestantes(), 10 - erro);
+  assert.equal(R.partida.estado.terminou, erro === 10);
+  avancar(0.4);
+}
+avancar(2);
+assert.equal(R.telas.atual, 'resultado');
+comecar(0);
+assert.equal(R.contaminacao.partes(), 5);
+assert.equal(R.contaminacao.regra().porErro, 20);
 console.log('OK: quatro fases, recursos locais, pontuação, derrota, pausa, cards, desbloqueio e conclusão da jornada.');

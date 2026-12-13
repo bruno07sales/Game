@@ -12,11 +12,18 @@
     const estado = { itens: [], passaram: 0, terminou: false };
     function ajustarRitmo() {
       const progressao = tempos.progressao;
-      const fracao = estado.passaram / Math.max(1, dados.esteira.quantidade - 1);
+      const retaFinal = progressao?.retaFinal;
+      const inicioDaRetaFinal = retaFinal ? dados.esteira.quantidade - retaFinal.quantidade : dados.esteira.quantidade - 1;
+      const fracao = Math.min(1, estado.passaram / Math.max(1, inicioDaRetaFinal));
       estado.travessiaAtual = progressao
         ? tempos.travessia + (progressao.travessiaFinal - tempos.travessia) * fracao : tempos.travessia;
       estado.intervaloAtual = progressao
         ? tempos.intervalo + (progressao.intervaloFinal - tempos.intervalo) * fracao : tempos.intervalo;
+      if (retaFinal && estado.passaram >= inicioDaRetaFinal) {
+        const fracaoFinal = Math.min(1, (estado.passaram - inicioDaRetaFinal) / Math.max(1, retaFinal.quantidade - 1));
+        estado.travessiaAtual += (retaFinal.travessiaFinal - progressao.travessiaFinal) * fracaoFinal;
+        estado.intervaloAtual += (retaFinal.intervaloFinal - progressao.intervaloFinal) * fracaoFinal;
+      }
       estado.limiteAtual = progressao
         ? Math.min(tempos.maximoNaEsteira || 4, 1 + Math.floor(estado.passaram / progressao.itensPorNivel))
         : tempos.maximoNaEsteira || Infinity;

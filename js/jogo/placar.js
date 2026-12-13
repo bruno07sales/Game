@@ -68,7 +68,7 @@
     if (campos.medidor) {
       const valor = estado.contaminacao;
       const nivel = R.contaminacao.nivel(valor);
-      const cheias = Math.round(valor / R.dados.config.contaminacao.porErro);
+      const cheias = Math.round(valor / R.contaminacao.regra().porErro);
 
       escrever('contaminacao', valor + '%');
       escrever('nivel', nivel);

@@ -22,7 +22,8 @@
     const abertura = fase.abertura || {};
     indiceAtual = dados.indice;
 
-    const errosParaPerder = Math.ceil(config.contaminacao.limite / config.contaminacao.porErro);
+    const contaminacao = R.contaminacao.regra(fase);
+    const errosParaPerder = Math.ceil(contaminacao.limite / contaminacao.porErro);
 
     const lixeiras = fase.lixeiras.map((id) => {
       const lixeira = R.lixeira(id);

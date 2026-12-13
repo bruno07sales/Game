@@ -63,20 +63,24 @@ Reciclando.dados.fases.push({
 
   emDobro: ['pilha', 'celular-antigo', 'lampada', 'medicamento-vencido', 'embalagem-quimica', 'seringa'],
 
-  quantidadeDeItens: 30,
+  quantidadeDeItens: 50,
+  contaminacao: { porErro: 10 },
   prepararLixeiras: true,
 
   esteira: {
     travessia: 9,
     intervalo: 3,
-    progressao: { travessiaFinal: 5.5, intervaloFinal: 1.1, itensPorNivel: 6 },
+    progressao: {
+      travessiaFinal: 5.5, intervaloFinal: 1.1, itensPorNivel: 6,
+      retaFinal: { quantidade: 10, travessiaFinal: 3.5, intervaloFinal: 0.7 }
+    },
     adiantarComEsteiraVazia: false,
     maximoNaEsteira: 4
   },
 
   abertura: {
     resumo: 'Aqui chegam os resíduos que não podem ir para a coleta comum, misturados com os que você já conhece.',
-    novidade: 'Os produtos entram pelo início da esteira. A velocidade e a quantidade aumentam durante a fase, até quatro itens simultâneos. Observe as posições das lixeiras e confirme quando estiver pronto.'
+    novidade: 'São 50 produtos entrando pelo início da esteira. A velocidade e a quantidade aumentam até quatro itens simultâneos. Nos dez últimos, a aceleração fica ainda mais forte! Observe as lixeiras e confirme quando estiver pronto.'
   },
 
   cardsPadrao: ['celular-antigo', 'lampada', 'medicamento-vencido']

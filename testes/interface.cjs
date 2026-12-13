@@ -102,14 +102,10 @@ for (let i = 0; i < R.dados.fases.length; i++) {
     jogo.listeners.click.forEach(fn => fn({target: {closest: () => botaoPronto}}));
     assert.equal(R.partida.estado.preparando, false);
     avancar(1.1);
-    assert.equal(R.partida.estado.naEsteira.length, 4);
-    assert.ok(R.partida.estado.naEsteira[0].progresso > R.partida.estado.naEsteira[1].progresso);
-    assert.ok(R.partida.estado.naEsteira[1].progresso > R.partida.estado.naEsteira[2].progresso);
-    assert.ok(R.partida.estado.naEsteira[2].progresso > R.partida.estado.naEsteira[3].progresso);
-    const distancia = R.partida.estado.naEsteira[0].progresso - R.partida.estado.naEsteira[1].progresso;
-    assert.ok(Math.abs(distancia - 0.2) < 1e-9);
+    assert.equal(R.partida.estado.naEsteira.length, 1);
+    assert.ok(R.partida.estado.naEsteira[0].progresso < 0.02);
     avancar(1.2);
-    assert.equal(R.partida.estado.naEsteira.length, 4);
+    assert.equal(R.partida.estado.naEsteira.length, 1);
   }
   for (let passo = 0; !R.partida.estado.terminou && passo < 10000; passo++) {
     avancar(0.4);
@@ -131,6 +127,36 @@ assert.equal(R.progresso.total().contaminacao, 0);
 const centro = R.dados.fases[3];
 assert.equal(centro.lixeiras.length, 12);
 assert.equal(centro.itens.length, 21);
+// Ritmo progressivo: entradas pela origem, velocidade crescente e até quatro produtos.
+const motorProgressivo = R.criarPartida({
+  itens: centro.itens.map(R.item), lixeiras: centro.lixeiras.map(R.lixeira),
+  esteira: {...R.dados.config.esteira, ...centro.esteira, quantidade: centro.quantidadeDeItens}
+});
+const limitesVistos = new Set();
+let maiorQuantidade = 0, travessiaAnterior = 9;
+for (let passo = 0; !motorProgressivo.estado.terminou && passo < 20000; passo++) {
+  const vistos = new Set(motorProgressivo.estado.itens.map(item => item.numero));
+  const quedas = motorProgressivo.atualizar(0.05);
+  assert.equal(quedas.length, 0);
+  const estado = motorProgressivo.estado;
+  limitesVistos.add(estado.limiteAtual);
+  maiorQuantidade = Math.max(maiorQuantidade, estado.itens.length);
+  assert.ok(estado.itens.length <= estado.limiteAtual);
+  assert.ok(estado.travessiaAtual <= travessiaAnterior);
+  travessiaAnterior = estado.travessiaAtual;
+  for (const item of estado.itens) {
+    if (!vistos.has(item.numero)) assert.ok(item.progresso < 0.01);
+  }
+  if (estado.itens[0]?.progresso > 0.9) motorProgressivo.descartar(estado.itens[0].item.lixeira);
+}
+assert.equal(motorProgressivo.estado.terminou, true);
+assert.equal(maiorQuantidade, 4);
+assert.deepEqual([...limitesVistos], [1, 2, 3, 4]);
+assert.ok(motorProgressivo.estado.travessiaAtual < 9);
+motorProgressivo.reiniciar();
+assert.equal(motorProgressivo.estado.travessiaAtual, 9);
+assert.equal(motorProgressivo.estado.limiteAtual, 1);
+assert.equal(motorProgressivo.estado.itens.length, 0);
 const lixeiras = R.telaJogo.area('lixeiras');
 assert.equal(lixeiras.dataset.linhas, 2);
 assert.equal((lixeiras.innerHTML.match(/data-lixeira=/g) || []).length, 12);

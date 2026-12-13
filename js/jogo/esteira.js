@@ -74,7 +74,7 @@
     posicionar();
     // A lona anda na mesma velocidade dos itens (só enfeite).
     if (!estado.pausada && !estado.preparando && !estado.terminou && estado.fase) {
-      deslocamento += dt * comprimento / estado.fase.esteira.travessia;
+      deslocamento += dt * comprimento / estado.travessiaAtual;
       lona.style.backgroundPositionX = deslocamento.toFixed(1) + 'px';
     }
   });

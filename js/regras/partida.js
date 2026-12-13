@@ -10,15 +10,29 @@
     }
     let fila, proximo, espera, numero;
     const estado = { itens: [], passaram: 0, terminou: false };
+    function ajustarRitmo() {
+      const progressao = tempos.progressao;
+      const fracao = estado.passaram / Math.max(1, dados.esteira.quantidade - 1);
+      estado.travessiaAtual = progressao
+        ? tempos.travessia + (progressao.travessiaFinal - tempos.travessia) * fracao : tempos.travessia;
+      estado.intervaloAtual = progressao
+        ? tempos.intervalo + (progressao.intervaloFinal - tempos.intervalo) * fracao : tempos.intervalo;
+      estado.limiteAtual = progressao
+        ? Math.min(tempos.maximoNaEsteira || 4, 1 + Math.floor(estado.passaram / progressao.itensPorNivel))
+        : tempos.maximoNaEsteira || Infinity;
+    }
     function reiniciar() {
       fila = R.sortearFila(dados.itens, dados.esteira.quantidade, aleatorio);
       proximo = 0; espera = dados.esteira.esperaInicial; numero = 0;
       estado.itens = []; estado.passaram = 0; estado.terminou = false;
+      ajustarRitmo();
     }
     function retirar(lixeira) {
       const entrada = estado.itens.shift();
       estado.passaram++;
       estado.terminou = estado.passaram === fila.length;
+      ajustarRitmo();
+      if (tempos.progressao) espera = Math.min(espera, estado.intervaloAtual);
       const folga = entrada.item.lixeira === lixeira ? tempos.folgaDepoisDoAcerto : tempos.folgaDepoisDoErro;
       if (!estado.itens.length && tempos.adiantarComEsteiraVazia && Number.isFinite(folga)) espera = Math.min(espera, folga);
       return { entrada, item: entrada.item, caiu: lixeira === null, acertou: entrada.item.lixeira === lixeira };
@@ -28,21 +42,17 @@
       if (estado.terminou || !Number.isFinite(dt) || dt <= 0) return quedas;
       const epsilon = 1e-9;
       while (dt > epsilon && !estado.terminou) {
-        const temEspaco = estado.itens.length < (tempos.maximoNaEsteira || Infinity);
+        const temEspaco = estado.itens.length < estado.limiteAtual;
         const ateEntrada = proximo < fila.length && temEspaco ? Math.max(0, espera) : Infinity;
         const ateQueda = estado.itens.length
-          ? Math.max(0, (1 - estado.itens[0].progresso) * dados.esteira.travessia) : Infinity;
+          ? Math.max(0, (1 - estado.itens[0].progresso) * estado.travessiaAtual) : Infinity;
         const passo = Math.min(dt, ateEntrada, ateQueda);
         dt -= passo; espera -= passo;
-        estado.itens.forEach(e => { e.progresso += passo / dados.esteira.travessia; });
+        estado.itens.forEach(e => { e.progresso += passo / estado.travessiaAtual; });
         while (estado.itens.length && estado.itens[0].progresso >= 1 - epsilon) quedas.push(retirar(null));
-        if (espera <= epsilon && proximo < fila.length && estado.itens.length < (tempos.maximoNaEsteira || Infinity)) {
-          const quantidade = proximo === 0 ? Math.min(fila.length, tempos.itensIniciais || 1, tempos.maximoNaEsteira || Infinity) : 1;
-          for (let i = 0; i < quantidade; i++) {
-            estado.itens.push({ numero: ++numero, item: fila[proximo++],
-              progresso: (quantidade - i - 1) * dados.esteira.intervalo / dados.esteira.travessia });
-          }
-          espera = dados.esteira.intervalo;
+        if (espera <= epsilon && proximo < fila.length && estado.itens.length < estado.limiteAtual) {
+          estado.itens.push({ numero: ++numero, item: fila[proximo++], progresso: 0 });
+          espera = estado.intervaloAtual;
         }
       }
       return quedas;
@@ -63,6 +73,7 @@
   function sincronizar() {
     estado.naEsteira = motor.estado.itens;
     estado.passaram = motor.estado.passaram;
+    estado.travessiaAtual = motor.estado.travessiaAtual;
   }
   function finalizar() {
     if (estado.terminou) return;

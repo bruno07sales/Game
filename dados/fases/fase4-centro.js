@@ -67,15 +67,16 @@ Reciclando.dados.fases.push({
   prepararLixeiras: true,
 
   esteira: {
-    travessia: 5.5,
-    intervalo: 1.1,
-    itensIniciais: 4,
+    travessia: 9,
+    intervalo: 3,
+    progressao: { travessiaFinal: 5.5, intervaloFinal: 1.1, itensPorNivel: 6 },
+    adiantarComEsteiraVazia: false,
     maximoNaEsteira: 4
   },
 
   abertura: {
     resumo: 'Aqui chegam os resíduos que não podem ir para a coleta comum, misturados com os que você já conhece.',
-    novidade: 'A esteira está mais rápida e começa com quatro produtos mais próximos. Antes de jogar, observe as posições das 12 lixeiras com calma e confirme quando estiver pronto.'
+    novidade: 'Os produtos entram pelo início da esteira. A velocidade e a quantidade aumentam durante a fase, até quatro itens simultâneos. Observe as posições das lixeiras e confirme quando estiver pronto.'
   },
 
   cardsPadrao: ['celular-antigo', 'lampada', 'medicamento-vencido']

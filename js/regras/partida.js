@@ -36,7 +36,11 @@
         estado.itens.forEach(e => { e.progresso += passo / dados.esteira.travessia; });
         while (estado.itens.length && estado.itens[0].progresso >= 1 - epsilon) quedas.push(retirar(null));
         if (espera <= epsilon && proximo < fila.length) {
-          estado.itens.push({ numero: ++numero, item: fila[proximo++], progresso: 0 });
+          const quantidade = proximo === 0 ? Math.min(fila.length, tempos.itensIniciais || 1) : 1;
+          for (let i = 0; i < quantidade; i++) {
+            estado.itens.push({ numero: ++numero, item: fila[proximo++],
+              progresso: (quantidade - i - 1) * dados.esteira.intervalo / dados.esteira.travessia });
+          }
           espera += dados.esteira.intervalo;
         }
       }
@@ -93,7 +97,7 @@
       const fase = R.dados.fases[i];
       motor = R.criarPartida({itens: fase.itens.map(R.item), lixeiras: fase.lixeiras.map(R.lixeira),
         esteira: {...R.dados.config.esteira, ...fase.esteira, quantidade: fase.quantidadeDeItens, esperaInicial: R.dados.config.esteira.esperaInicial}});
-      Object.assign(estado, {fase, terminou: false, pausada: false, pontos: 0, contaminacao: 0,
+      Object.assign(estado, {fase, terminou: false, pausada: false, preparando: !!fase.prepararLixeiras, pontos: 0, contaminacao: 0,
         lotePerdido: false, acertos: 0, erros: 0, quedas: 0, descartesIncorretos: 0, total: fase.quantidadeDeItens});
       erros = new Map(); ultimoDescarte = -Infinity; ultimaLixeira = null;
       sincronizar();
@@ -101,7 +105,7 @@
       R.eventos.emitir('estado-mudou', estado);
     },
     atualizar(dt) {
-      if (!motor || estado.terminou || estado.pausada || !Number.isFinite(dt) || dt <= 0) return;
+      if (!motor || estado.terminou || estado.pausada || estado.preparando || !Number.isFinite(dt) || dt <= 0) return;
       const anteriores = new Set(estado.naEsteira.map(e => e.numero));
       const quedas = motor.atualizar(dt);
       sincronizar();
@@ -109,7 +113,7 @@
       quedas.forEach(registrar);
     },
     descartar(id) {
-      if (!motor || estado.terminou || estado.pausada || document.hidden) return;
+      if (!motor || estado.terminou || estado.pausada || estado.preparando || document.hidden) return;
       const agora = performance.now();
       if (id === ultimaLixeira && agora - ultimoDescarte < R.dados.config.esteira.pausaEntreCliques * 1000) return;
       const jogada = motor.descartar(id);

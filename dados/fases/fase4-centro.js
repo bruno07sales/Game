@@ -64,15 +64,17 @@ Reciclando.dados.fases.push({
   emDobro: ['pilha', 'celular-antigo', 'lampada', 'medicamento-vencido', 'embalagem-quimica', 'seringa'],
 
   quantidadeDeItens: 30,
+  prepararLixeiras: true,
 
   esteira: {
-    travessia: 7,
-    intervalo: 3.5
+    travessia: 5.5,
+    intervalo: 1.4,
+    itensIniciais: 3
   },
 
   abertura: {
     resumo: 'Aqui chegam os resíduos que não podem ir para a coleta comum, misturados com os que você já conhece.',
-    novidade: 'Eletrônicos, pilhas, lâmpadas, medicamentos, produtos perigosos e materiais de saúde: cada um tem o seu ponto de coleta.'
+    novidade: 'A esteira está mais rápida e começa com três produtos. Antes de jogar, observe as posições das 12 lixeiras com calma e confirme quando estiver pronto.'
   },
 
   cardsPadrao: ['celular-antigo', 'lampada', 'medicamento-vencido']

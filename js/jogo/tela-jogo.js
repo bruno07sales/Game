@@ -1,7 +1,14 @@
 (function (R) {
   const elemento = R.telas.criar('jogo', `
     <header class="jogo-topo"><button type="button" class="botao-redondo" data-acao="pausar" aria-label="Pausar o jogo" title="Pausar (Esc)">${R.icone('pausa')}</button><div class="placar" data-area="placar"></div></header>
-    <div class="cena" data-area="cena"><div class="esteira" data-area="esteira"></div></div>
+    <div class="cena" data-area="cena"><div class="esteira" data-area="esteira"></div>
+      <div class="preparacao" data-preparacao hidden>
+        <h2 tabindex="-1" data-titulo-preparacao>Observe as posições das lixeiras</h2>
+        <p>Comuns na primeira linha, especiais na segunda. As posições ficam fixas durante a fase.</p>
+        <p>A esteira começa com três produtos e anda mais rápido. Organize-se e comece quando estiver pronto.</p>
+        <button type="button" class="botao botao-principal" data-acao="pronto">Estou pronto — começar</button>
+      </div>
+    </div>
     <div class="retorno" data-area="retorno" role="status"></div>
     <div class="lixeiras" data-area="lixeiras"></div>
     <div class="painel-fundo" data-pausa hidden><div class="painel" role="dialog" aria-modal="true" aria-label="Jogo pausado">

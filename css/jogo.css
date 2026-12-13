@@ -186,6 +186,28 @@
 /* ==========================================================================
    CENA E ESTEIRA
    ========================================================================== */
+.preparacao {
+  position: relative;
+  z-index: 5;
+  margin: 12px auto;
+  padding: 16px;
+  width: min(620px, calc(100% - 24px));
+  max-height: 100%;
+  overflow-y: auto;
+  border: 3px solid #1B2A38;
+  border-radius: 18px;
+  background: #fff8e8;
+  text-align: center;
+}
+.preparacao h2 { margin: 0 0 8px; }
+.preparacao p { margin: 8px 0; }
+.jogo-preparando .lixeira {
+  outline: 3px solid var(--cor);
+  outline-offset: 2px;
+  background: #fff8e8;
+}
+.jogo-preparando .esteira { visibility: hidden; }
+
 .cena {
   position: relative;
   z-index: 2; /* os itens "voam" por cima da faixa de retorno e das lixeiras */

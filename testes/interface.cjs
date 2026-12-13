@@ -90,6 +90,22 @@ assert.equal(R.progresso.podeJogar(1), false);
 assert.equal(R.dados.fases.length, 4);
 for (let i = 0; i < R.dados.fases.length; i++) {
   comecar(i);
+  if (i === 3) {
+    assert.equal(R.partida.estado.preparando, true);
+    avancar(20);
+    assert.equal(R.partida.estado.naEsteira.length, 0);
+    assert.equal(R.partida.estado.passaram, 0);
+    R.partida.descartar('papel');
+    assert.equal(R.partida.estado.passaram, 0);
+    const jogo = R.telaJogo.elemento;
+    const botaoPronto = {dataset: {acao: 'pronto'}};
+    jogo.listeners.click.forEach(fn => fn({target: {closest: () => botaoPronto}}));
+    assert.equal(R.partida.estado.preparando, false);
+    avancar(1.1);
+    assert.equal(R.partida.estado.naEsteira.length, 3);
+    assert.ok(R.partida.estado.naEsteira[0].progresso > R.partida.estado.naEsteira[1].progresso);
+    assert.ok(R.partida.estado.naEsteira[1].progresso > R.partida.estado.naEsteira[2].progresso);
+  }
   for (let passo = 0; !R.partida.estado.terminou && passo < 10000; passo++) {
     avancar(0.4);
     const entrada = R.partida.estado.naEsteira[0];

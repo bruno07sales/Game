@@ -38,7 +38,9 @@ Os controles utilizam mouse, com suporte à navegação por teclado (Tab e Enter
 | 1. Casa | 15 | 8 | 4 | 12 s | 6 s |
 | 2. Escola | 20 | 11 | 5 | 10 s | 5 s |
 | 3. Cooperativa de Reciclagem | 25 | 14 | 6 | 8 s | 4 s |
-| 4. Centro de Resíduos Especiais | 30 | 21 | 12 | 7 s | 3,5 s |
+| 4. Centro de Resíduos Especiais | 30 | 21 | 12 | 5,5 s | 1,4 s |
+
+Na última fase, as lixeiras ficam destacadas e a esteira aguarda a confirmação “Estou pronto — começar”, sem limite de tempo para observar suas posições. A partida começa com três produtos espaçados na esteira; as posições das lixeiras permanecem fixas.
 
 **Casa:** apresenta a separação entre papel, plástico, orgânicos e rejeitos, destacando a diferença entre materiais limpos e contaminados.
 

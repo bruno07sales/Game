@@ -6,6 +6,30 @@ Jogo educativo de coleta seletiva desenvolvido em HTML, CSS e JavaScript, sem en
 
 **Versão final:** quatro fases jogáveis, preparada para a apresentação de 14/12/2026.
 
+## Tecnologias e ferramentas utilizadas
+
+| Tecnologia ou ferramenta | Utilização no projeto |
+|---|---|
+| HTML5 | Estrutura das telas e dos elementos do jogo. |
+| CSS3 | Estilização, organização visual, animações e adaptação da interface. |
+| JavaScript | Implementação das regras, movimentação da esteira, pontuação, contaminação e progressão entre fases. |
+| SVG | Ilustrações dos resíduos, lixeiras, cenários e ícones. |
+| WOFF2 | Armazenamento local das fontes Londrina Solid e Lexend, permitindo seu uso offline. |
+| Visual Studio Code | Edição e organização do código-fonte. |
+| Navegador web | Execução do jogo e realização de testes manuais. |
+| Node.js | Execução dos testes automatizados de regras e interface. |
+| Python | Execução opcional de um servidor HTTP local para testar o jogo. |
+| Git | Controle de versão e integração das contribuições da equipe. |
+| GitHub | Hospedagem do repositório e colaboração entre os integrantes. |
+| GitHub Actions | Automação da publicação do jogo. |
+| GitHub Pages | Hospedagem da versão final jogável pela internet. |
+| Vercel | Hospedagem da versão pública utilizada como base para a adaptação de recursos visuais e da quarta fase. |
+| Trello | Gerenciamento das tarefas e acompanhamento do desenvolvimento pelo método Kanban. |
+| Markdown | Elaboração do README e dos créditos dos recursos utilizados. |
+| Claude | Apoio na criação de ilustrações e ícones em SVG. |
+
+O jogo foi desenvolvido sem engine e sem bibliotecas externas, permitindo sua execução offline diretamente pelo navegador.
+
 ## Executar
 
 Abra o arquivo `index.html` no navegador de computador. Não é necessário instalar dependências nem ter conexão com a internet.
